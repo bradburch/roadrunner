@@ -1,26 +1,14 @@
 {% extends "core/base.html" %}
 {% block nav %}
-<a href="#sources">Sources</a>
-<a href="#how">How it works</a>
-{% endblock %}
-{% block hero %}
-<section class="night">
-  <div class="wrap account">
-    <p class="eyebrow">Dashboard</p>
-    <h1>{{ user.get_full_name|default:"Your account" }}</h1>
-    <dl class="statuses">
-      <div><dt>Strava</dt><dd class="on">Connected</dd></div>
-      <div><dt>eBird</dt>{% if profile.ebird_profile_id %}<dd class="on">Linked</dd>{% else %}<dd>Not linked</dd>{% endif %}</div>
-      <div><dt>iNaturalist</dt>{% if profile.inaturalist_user_id %}<dd class="on">Linked</dd>{% else %}<dd>Not linked</dd>{% endif %}</div>
-    </dl>
-  </div>
-</section>
+<li><a href="#sources">Sources</a></li>
+<li><a href="#how">How it works</a></li>
 {% endblock %}
 {% block content %}
 <div class="dash">
-<section class="section" id="sources" style="margin-top:clamp(3rem,6vw,5rem)">
+<h1>{{ user.get_full_name|default:"Your account" }}</h1>
+<p class="status status--on">Strava connected</p>
+<section class="section" id="sources">
   <div class="section-head">
-    <p class="eyebrow">Sources</p>
     <h2>Link your nature apps</h2>
     <p>Link eBird, iNaturalist, or both. Synced activities merge species from whichever you connect.</p>
   </div>
@@ -30,13 +18,13 @@
   {% include "core/_source_form.html" with title="iNaturalist" action="core:inaturalist_profile" field="inaturalist_user_id" label="iNaturalist username" value=profile.inaturalist_user_id host="www.inaturalist.org" segment="people" example="naturelover" %}
   </div>
 
-  <form method="post" action="{% url 'core:sync' %}" class="band band--sync">
+  <form method="post" action="{% url 'core:sync' %}" class="card sync">
     {% csrf_token %}
     <div>
       <h2>Update your activities</h2>
       <p>Checks your most recent Strava activities against your linked sources. New uploads sync automatically.</p>
     </div>
-    <button class="btn btn--lg btn--night" type="submit">Sync now</button>
+    <button class="btn btn--primary" type="submit">Sync now</button>
   </form>
 </section>
 

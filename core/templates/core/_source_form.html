@@ -15,11 +15,11 @@
       <input class="input" id="{{ field }}" name="{{ field }}"
              value="{{ value }}" placeholder="e.g. {{ example }}"
              aria-describedby="{{ field }}_help" autocomplete="off" spellcheck="false">
-      <button class="btn btn--dark" type="submit">Save</button>
+      <button class="btn" type="submit">Save</button>
     </div>
     <p class="help" id="{{ field }}_help">
       The part of your profile URL after <code>/{{ segment }}/</code>, as in
-      <code>{{ host }}/{{ segment }}/<b>{{ example }}</b></code>.
+      <code>{{ host }}/{{ segment }}/<wbr><b>{{ example }}</b></code>.
       {% if must_be_public %}Your {{ title }} profile must be <strong>public</strong>;
       you can change that in your {{ title }} account settings.{% endif %}
     </p>
